@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://coy65sfkx3qxs"]
+
+[ext_resource type="Script" path="res://scripts/settings_panel.gd" id="set_script"]
+
+[sub_resource type="StyleBoxFlat" id="SB_card"]
+bg_color = Color(0.99, 0.98, 0.95, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_left = 22
+corner_radius_bottom_right = 22
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.83, 0.78, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_close"]
+bg_color = Color(0.5, 0.45, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+content_margin_left = 20.0
+content_margin_right = 20.0
+
+[sub_resource type="StyleBoxFlat" id="SB_home"]
+bg_color = Color(0.33, 0.5, 0.82, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+content_margin_left = 20.0
+content_margin_right = 20.0
+
+[sub_resource type="LabelSettings" id="LS_title"]
+font_size = 34
+font_color = Color(0.22, 0.18, 0.4, 1)
+
+[sub_resource type="LabelSettings" id="LS_row"]
+font_size = 26
+font_color = Color(0.25, 0.25, 0.3, 1)
+
+[sub_resource type="LabelSettings" id="LS_tgl"]
+font_size = 22
+font_color = Color(1, 1, 1, 1)
+
+[node name="SettingsPopup" type="Control"]
+visible = false
+layout_mode = 2
+anchors_preset = 11
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("set_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 2
+anchors_preset = 11
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+color = Color(0, 0, 0, 0.5)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -200.0
+offset_right = 210.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_card")
+
+[node name="VBox" type="VBoxContainer" parent="Card"]
+layout_mode = 1
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Title" type="Label" parent="Card/VBox"]
+layout_mode = 2
+text = "设置"
+horizontal_alignment = 1
+label_settings = SubResource("LS_title")
+
+[node name="RowMusic" type="HBoxContainer" parent="Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblMusic" type="Label" parent="Card/VBox/RowMusic"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "音乐"
+label_settings = SubResource("LS_row")
+
+[node name="TglMusic" type="Button" parent="Card/VBox/RowMusic"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 50)
+text = "开"
+label_settings = SubResource("LS_tgl")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="RowSfx" type="HBoxContainer" parent="Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblSfx" type="Label" parent="Card/VBox/RowSfx"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "音效"
+label_settings = SubResource("LS_row")
+
+[node name="TglSfx" type="Button" parent="Card/VBox/RowSfx"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 50)
+text = "开"
+label_settings = SubResource("LS_tgl")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="BtnHome" type="Button" parent="Card/VBox"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(160, 54)
+text = "返回主页"
+label_settings = SubResource("LS_tgl")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_home")
+theme_override_styles/pressed = SubResource("SB_home")
+theme_override_styles/hover = SubResource("SB_home")
+theme_override_styles/focus = SubResource("SB_home")
+
+[node name="BtnClose" type="Button" parent="Card/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 54)
+text = "关闭"
+label_settings = SubResource("LS_tgl")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_close")
+theme_override_styles/pressed = SubResource("SB_close")
+theme_override_styles/hover = SubResource("SB_close")
+theme_override_styles/focus = SubResource("SB_close")

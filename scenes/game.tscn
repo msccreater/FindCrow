@@ -1,0 +1,443 @@
+[gd_scene format=3 uid="uid://c84tt7cjvft7m"]
+
+[ext_resource type="Script" uid="uid://mc7m8dka2ea8" path="res://scripts/game_controller.gd" id="1_gc"]
+[ext_resource type="Texture2D" uid="uid://ceudmf4wh6bb0" path="res://assets/textures/background.png" id="tex_bg"]
+[ext_resource type="Texture2D" uid="uid://bgsnyhn0paaft" path="res://assets/textures/clear_btn.png" id="tex_clear"]
+[ext_resource type="Texture2D" uid="uid://ciw7jk1shbmnm" path="res://assets/textures/cow.png" id="tex_cow"]
+[ext_resource type="Texture2D" uid="uid://xoxq0wukqv0h" path="res://assets/textures/settings_btn.png" id="tex_gear"]
+[ext_resource type="Texture2D" uid="uid://doyh8il1vpyh5" path="res://assets/textures/hint_btn.png" id="tex_hint"]
+[ext_resource type="Texture2D" uid="uid://dmly5h2sjorl3" path="res://assets/textures/panel_bg.png" id="tex_panelbg"]
+[ext_resource type="Texture2D" uid="uid://cgj45a54rma4" path="res://assets/textures/show_coordinates.png" id="tex_showcoords"]
+[ext_resource type="Texture2D" uid="uid://cucvol7b2hyfy" path="res://assets/textures/show_cow_btn.png" id="tex_showcow_btn"]
+[ext_resource type="Texture2D" uid="uid://4uh2b8kkmxdu" path="res://assets/textures/timer_icon.png" id="tex_timer_ico"]
+[ext_resource type="PackedScene" uid="uid://coy65sfkx3qxs" path="res://scenes/settings.tscn" id="set_inst"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vtaks"]
+
+[sub_resource type="StyleBoxTexture" id="SB_settings_btn"]
+texture = ExtResource("tex_gear")
+
+[sub_resource type="LabelSettings" id="LS_lv"]
+font_size = 30
+font_color = Color(0.29, 0.44, 0.65, 1)
+
+[sub_resource type="LabelSettings" id="LS_rule"]
+font_size = 15
+font_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_pill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="LabelSettings" id="LS_rem"]
+font_size = 17
+font_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="StyleBoxTexture" id="SB_clear_btn"]
+texture = ExtResource("tex_clear")
+
+[sub_resource type="StyleBoxTexture" id="SB_show_cow"]
+texture = ExtResource("tex_showcow_btn")
+
+[sub_resource type="StyleBoxTexture" id="SB_hint_btn"]
+texture = ExtResource("tex_hint")
+
+[sub_resource type="StyleBoxTexture" id="SB_show_coords"]
+texture = ExtResource("tex_showcoords")
+
+[sub_resource type="StyleBoxFlat" id="SB_popup"]
+bg_color = Color(0.15, 0.15, 0.2, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="SB_panel"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LS_title"]
+font_size = 28
+font_color = Color(0.25, 0.25, 0.3, 1)
+
+[sub_resource type="LabelSettings" id="LS_info"]
+font_size = 18
+font_color = Color(0.5, 0.5, 0.55, 1)
+
+[node name="Game" type="Control" unique_id=1650731703]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1317986630]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("tex_bg")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TopBar" type="PanelContainer" parent="." unique_id=981267909]
+layout_mode = 0
+anchor_right = 1.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vtaks")
+
+[node name="TopContent" type="VBoxContainer" parent="TopBar" unique_id=1923458429]
+layout_mode = 2
+alignment = 1
+
+[node name="Row1" type="HBoxContainer" parent="TopBar/TopContent" unique_id=819426301]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnSettings" type="Button" parent="TopBar/TopContent/Row1" unique_id=834439679]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("SB_settings_btn")
+theme_override_styles/pressed = SubResource("SB_settings_btn")
+theme_override_styles/hover = SubResource("SB_settings_btn")
+theme_override_styles/focus = SubResource("SB_settings_btn")
+
+[node name="SpacerL" type="Control" parent="TopBar/TopContent/Row1" unique_id=300593342]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterStack" type="VBoxContainer" parent="TopBar/TopContent/Row1" unique_id=999000001]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="LblLevel" type="Label" parent="TopBar/TopContent/Row1/CenterStack" unique_id=959387881]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "第 1 关"
+label_settings = SubResource("LS_lv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hearts" type="HBoxContainer" parent="TopBar/TopContent/Row1/CenterStack" unique_id=107888181]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+alignment = 1
+
+[node name="SpacerR" type="Control" parent="TopBar/TopContent/Row1" unique_id=2099060208]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RulesArea" type="Control" parent="." unique_id=683062171]
+anchors_preset = 0
+anchor_right = 1.0
+offset_left = 36.0
+offset_top = 116.0
+offset_right = -36.0
+offset_bottom = 262.0
+mouse_filter = 2
+
+[node name="RulesBg" type="TextureRect" parent="RulesArea" unique_id=999000002]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("tex_panelbg")
+expand_mode = 3
+
+[node name="RulesHBox" type="HBoxContainer" parent="RulesArea" unique_id=691669421]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+
+[node name="Rule1Txt" type="Label" parent="RulesArea/RulesHBox" unique_id=183396106]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "每种颜色有
+1头小牛"
+label_settings = SubResource("LS_rule")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Rule2Txt" type="Label" parent="RulesArea/RulesHBox" unique_id=1816317810]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "每行 每列均有
+且仅有1头小牛"
+label_settings = SubResource("LS_rule")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Rule3Txt" type="Label" parent="RulesArea/RulesHBox" unique_id=1475625867]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "小牛不能
+相邻"
+label_settings = SubResource("LS_rule")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StatusLine" type="Control" parent="." unique_id=1924572870]
+anchors_preset = 0
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 266.0
+offset_right = -16.0
+offset_bottom = 332.0
+mouse_filter = 2
+
+[node name="StatusHBox" type="HBoxContainer" parent="StatusLine" unique_id=999000003]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+
+[node name="SpacerL" type="Control" parent="StatusLine/StatusHBox" unique_id=999000008]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LeftPill" type="PanelContainer" parent="StatusLine/StatusHBox" unique_id=1582223882]
+custom_minimum_size = Vector2(128, 42)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_pill")
+
+[node name="PillContent" type="HBoxContainer" parent="StatusLine/StatusHBox/LeftPill" unique_id=289921725]
+layout_mode = 2
+alignment = 1
+
+[node name="CowIco" type="TextureRect" parent="StatusLine/StatusHBox/LeftPill/PillContent" unique_id=1361843881]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("tex_cow")
+expand_mode = 6
+stretch_mode = 5
+
+[node name="LblRemaining" type="Label" parent="StatusLine/StatusHBox/LeftPill/PillContent" unique_id=321307609]
+custom_minimum_size = Vector2(72, 28)
+layout_mode = 2
+text = "剩余：5"
+label_settings = SubResource("LS_rem")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpacerMid" type="Control" parent="StatusLine/StatusHBox" unique_id=999000004]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="RightPill" type="PanelContainer" parent="StatusLine/StatusHBox" unique_id=999000005]
+custom_minimum_size = Vector2(148, 42)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_pill")
+
+[node name="TimerContent" type="HBoxContainer" parent="StatusLine/StatusHBox/RightPill" unique_id=999000006]
+layout_mode = 2
+alignment = 1
+
+[node name="TimerIco" type="TextureRect" parent="StatusLine/StatusHBox/RightPill/TimerContent" unique_id=999000007]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("tex_timer_ico")
+expand_mode = 6
+stretch_mode = 5
+
+[node name="LblTimer" type="Label" parent="StatusLine/StatusHBox/RightPill/TimerContent" unique_id=166150238]
+visible = false
+custom_minimum_size = Vector2(112, 28)
+layout_mode = 2
+text = "时间: 02:59"
+label_settings = SubResource("LS_rem")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpacerR" type="Control" parent="StatusLine/StatusHBox" unique_id=999000009]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LblScore" type="Label" parent="StatusLine" unique_id=1268291120]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+label_settings = SubResource("LS_rem")
+
+[node name="GridArea" type="Control" parent="." unique_id=1518408116]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 340.0
+offset_bottom = -326.0
+
+[node name="HintText" type="Label" parent="." unique_id=274119341]
+layout_mode = 0
+anchor_right = 1.0
+offset_top = 1080.0
+offset_bottom = 1120.0
+label_settings = SubResource("LS_rem")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomBar" type="Control" parent="." unique_id=625117241]
+anchors_preset = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+
+[node name="BottomContent" type="HBoxContainer" parent="BottomBar" unique_id=1916907804]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BtnClear" type="Button" parent="BottomBar/BottomContent" unique_id=1647212787]
+custom_minimum_size = Vector2(96, 88)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("SB_clear_btn")
+theme_override_styles/pressed = SubResource("SB_clear_btn")
+theme_override_styles/hover = SubResource("SB_clear_btn")
+theme_override_styles/focus = SubResource("SB_clear_btn")
+
+[node name="SpacerL" type="Control" parent="BottomBar/BottomContent" unique_id=378558254]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BtnShowCows" type="Button" parent="BottomBar/BottomContent" unique_id=566754983]
+custom_minimum_size = Vector2(118, 140)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("SB_show_cow")
+theme_override_styles/pressed = SubResource("SB_show_cow")
+theme_override_styles/hover = SubResource("SB_show_cow")
+theme_override_styles/focus = SubResource("SB_show_cow")
+
+[node name="BtnHint" type="Button" parent="BottomBar/BottomContent" unique_id=1176294346]
+custom_minimum_size = Vector2(118, 140)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("SB_hint_btn")
+theme_override_styles/pressed = SubResource("SB_hint_btn")
+theme_override_styles/hover = SubResource("SB_hint_btn")
+theme_override_styles/focus = SubResource("SB_hint_btn")
+
+[node name="SpacerR" type="Control" parent="BottomBar/BottomContent" unique_id=92156840]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BtnCoords" type="Button" parent="BottomBar/BottomContent" unique_id=1146590771]
+custom_minimum_size = Vector2(96, 88)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("SB_show_coords")
+theme_override_styles/pressed = SubResource("SB_show_coords")
+theme_override_styles/hover = SubResource("SB_show_coords")
+theme_override_styles/focus = SubResource("SB_show_coords")
+
+[node name="ResultPopup" type="Control" parent="." unique_id=1119244880]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PopupBG" type="Panel" parent="ResultPopup" unique_id=530408706]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_popup")
+
+[node name="PopupMargin" type="MarginContainer" parent="ResultPopup" unique_id=1990414528]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 120
+
+[node name="PopupVBox" type="VBoxContainer" parent="ResultPopup/PopupMargin" unique_id=1273494463]
+layout_mode = 2
+alignment = 1
+
+[node name="PopupPanel" type="PanelContainer" parent="ResultPopup/PopupMargin/PopupVBox" unique_id=1348461077]
+custom_minimum_size = Vector2(280, 180)
+layout_mode = 2
+theme_override_styles/panel = SubResource("SB_panel")
+
+[node name="PopupInner" type="VBoxContainer" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel" unique_id=2134834476]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner" unique_id=2121345931]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+text = "结果"
+label_settings = SubResource("LS_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner" unique_id=857542464]
+custom_minimum_size = Vector2(240, 30)
+layout_mode = 2
+label_settings = SubResource("LS_info")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner" unique_id=614951428]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnRetry" type="Button" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons" unique_id=1753286815]
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "重试"
+
+[node name="BtnNext" type="Button" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons" unique_id=1395275920]
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "下一关"
+
+[node name="BtnHome" type="Button" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons" unique_id=510193063]
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "主页"
+
+[node name="BtnRevive" type="Button" parent="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons" unique_id=1652074078]
+visible = false
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "复活 (+60s)"
+
+[node name="SettingsPopup" parent="." instance=ExtResource("set_inst")]
+
+[connection signal="pressed" from="TopBar/TopContent/Row1/BtnSettings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="BottomBar/BottomContent/BtnClear" to="." method="_on_clear_pressed"]
+[connection signal="pressed" from="BottomBar/BottomContent/BtnShowCows" to="." method="_on_show_cows_pressed"]
+[connection signal="pressed" from="BottomBar/BottomContent/BtnHint" to="." method="_on_hint_pressed"]
+[connection signal="pressed" from="BottomBar/BottomContent/BtnCoords" to="." method="_on_coords_pressed"]
+[connection signal="pressed" from="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons/BtnRetry" to="." method="retry_level"]
+[connection signal="pressed" from="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons/BtnNext" to="." method="next_level"]
+[connection signal="pressed" from="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons/BtnHome" to="." method="go_home"]
+[connection signal="pressed" from="ResultPopup/PopupMargin/PopupVBox/PopupPanel/PopupInner/Buttons/BtnRevive" to="." method="revive"]

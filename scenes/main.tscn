@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bx3gbyl8p6fy4"]
+
+[ext_resource type="Script" uid="uid://wqjo38io52y3" path="res://scripts/main_controller.gd" id="1_main"]
+[ext_resource type="Texture2D" uid="uid://ceudmf4wh6bb0" path="res://assets/textures/background.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://ciw7jk1shbmnm" path="res://assets/textures/cow.png" id="4_cow"]
+[ext_resource type="Texture2D" uid="uid://xoxq0wukqv0h" path="res://assets/textures/settings_btn.png" id="6_set"]
+[ext_resource type="PackedScene" uid="uid://coy65sfkx3qxs" path="res://scenes/settings.tscn" id="set_inst"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_auto1"]
+font_size = 32
+font_color = Color(0.85, 0.45, 0.1, 1)
+outline_size = 3
+outline_color = Color(1, 1, 1, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_auto2"]
+font_size = 18
+font_color = Color(0.4, 0.4, 0.55, 1)
+
+[node name="Main" type="Control" unique_id=1820812519]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="TextureRect" parent="." unique_id=532063842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+stretch_mode = 1
+
+[node name="CenterContainer" type="VBoxContainer" parent="." unique_id=1107674061]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.35
+anchor_right = 0.5
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TitlePanel" type="PanelContainer" parent="CenterContainer" unique_id=1439960888]
+custom_minimum_size = Vector2(360, 180)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/TitlePanel" unique_id=1289638244]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/TitlePanel/Margin" unique_id=900426707]
+layout_mode = 2
+alignment = 1
+
+[node name="LblTitle" type="Label" parent="CenterContainer/TitlePanel/Margin/VBox" unique_id=126673710]
+layout_mode = 2
+text = "🐄 萌牛躲猫猫"
+label_settings = SubResource("LabelSettings_auto1")
+horizontal_alignment = 1
+
+[node name="LblSubtitle" type="Label" parent="CenterContainer/TitlePanel/Margin/VBox" unique_id=1257354625]
+layout_mode = 2
+text = "眼力大挑战冲鸭！"
+label_settings = SubResource("LabelSettings_auto2")
+horizontal_alignment = 1
+
+[node name="CowIcon" type="TextureRect" parent="CenterContainer/TitlePanel/Margin/VBox" unique_id=603267588]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+texture = ExtResource("4_cow")
+stretch_mode = 5
+
+[node name="BtnStart" type="Button" parent="CenterContainer" unique_id=928630801]
+custom_minimum_size = Vector2(260, 70)
+layout_mode = 2
+text = "🎮 开始游戏"
+
+[node name="BtnReset" type="Button" parent="CenterContainer" unique_id=1206583285]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+text = "🔄 重置进度"
+
+[node name="BtnSurvival" type="Button" parent="CenterContainer" unique_id=1636773297]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+text = "🔥 生存模式"
+
+[node name="BtnSettings" type="Button" parent="." unique_id=554915062]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 0
+icon = ExtResource("6_set")
+flat = true
+
+[node name="SettingsPopup" parent="." instance=ExtResource("set_inst")]
+
+[connection signal="pressed" from="CenterContainer/BtnStart" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CenterContainer/BtnReset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="CenterContainer/BtnSurvival" to="." method="_on_survival_pressed"]
+[connection signal="pressed" from="BtnSettings" to="." method="_on_settings_pressed"]
